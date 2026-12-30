@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animal Sounds</title>
+<meta name="description" content="Press a button and hear real recordings of animals. Save your favourites to a soundboard.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c2410c'/%3E%3Cpath d='M12 9.5v13l11-6.5z' fill='%23fff'/%3E%3C/svg%3E">
+<script>
+  // Runs before the page paints, so dark mode never flashes white.
+  try {
+    if (localStorage.getItem('animal-sounds:theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+      document.querySelector('meta[name="theme-color"]').content = '#101012';
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#animals">Animal Sounds</a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#animals" data-tab="animals">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>
+        <span>Animals</span></a>
+      <a href="#soundboard" data-tab="soundboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.400 12 20 12 20z"/></svg>
+        <span>Soundboard</span><b class="count" id="count" hidden></b></a>
+      <a href="#facts" data-tab="facts">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 18.500h5M10.500 21h3M12 3a6 6 0 0 0-3.600 10.800c.7.6 1.100 1.200 1.100 2.200h5c0-1 .4-1.600 1.100-2.200A6 6 0 0 0 12 3z"/></svg>
+        <span>Fun facts</span></a>
+    </nav>
+    <button class="icon-btn" id="theme" type="button" aria-label="Dark mode" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.200A8 8 0 0 1 9.800 4a8 8 0 1 0 10.200 10.200z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.500M12 19.500V21M3 12h1.500M19.500 12H21M5.600 5.600l1.100 1.100M17.300 17.300l1.100 1.100M5.600 18.400l1.100-1.100M17.300 6.700l1.100-1.100"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <section class="view" id="view-animals" aria-labelledby="h-animals">
+    <h1 id="h-animals" tabindex="-1">Press play, hear the animal.</h1>
+    <p class="lede"><span id="total"></span> animals, all real recordings. Tap the heart to keep one on your soundboard.</p>
+    <div class="tools">
+      <label class="search">
+        <span class="vh">Search animals</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg>
+        <input id="search" type="search" placeholder="Search animals" autocomplete="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+    </div>
+    <p class="vh" id="results" role="status"></p>
+    <ul class="grid" id="grid"></ul>
+    <div class="empty" id="no-match" hidden>
+      <h2 id="no-match-title"></h2>
+      <p>Check the spelling, or look through all the animals.</p>
+      <button class="btn" type="button" id="reset">Show all animals</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-soundboard" aria-labelledby="h-soundboard" hidden>
+    <h1 id="h-soundboard" tabindex="-1">Your soundboard</h1>
+    <p class="lede" id="board-lede">Tap a picture to play it. Tap again to stop.</p>
+    <ul class="board" id="board"></ul>
+    <div class="empty" id="board-empty" hidden>
+      <h2>No sounds saved yet</h2>
+      <p>Tap the heart next to any animal and it will appear here as a big button.</p>
+      <a class="btn" href="#animals">Find animals</a>
+    </div>
+  </section>
+
+  <section class="view" id="view-facts" aria-labelledby="h-facts" hidden>
+    <h1 id="h-facts" tabindex="-1">Fun facts</h1>
+    <div class="feature" id="feature"></div>
+    <h2 class="sub">All facts</h2>
+    <ul class="facts" id="facts-list"></ul>
+  </section>
+
+  <section class="view" id="view-credits" aria-labelledby="h-credits" hidden>
+    <h1 id="h-credits" tabindex="-1">Credits</h1>
+    <p class="lede">Every sound and photo here was shared freely by the person who recorded or took it. Sounds were trimmed and evened out in volume, and photos were resized.</p>
+    <ul class="credits" id="credits-list"></ul>
+  </section>
+
+</main>
+
+<footer class="foot"><a href="#credits">Credits and licences</a></footer>
+
+<p class="vh" id="live" role="status"></p>
+<div class="notice" id="notice" role="alert" hidden></div>
+<noscript><p style="padding:2rem">Animal Sounds needs JavaScript turned on to play sounds.</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
